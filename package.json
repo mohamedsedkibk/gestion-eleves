@@ -1,0 +1,16 @@
+{
+  "name": "gestion-eleves",
+  "version": "1.0.0",
+  "description": "Gestion d'eleves - Projet DevOps (ISG Sousse)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

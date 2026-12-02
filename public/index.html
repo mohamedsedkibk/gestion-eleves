@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion d'élèves</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="tableau">
+    <div class="tableau-contenu">
+      <h1>Gestion d'élèves</h1>
+      <p class="effectif" id="effectif">Chargement…</p>
+    </div>
+    <p class="version" id="version" title="Version de l'application">v…</p>
+  </header>
+
+  <main>
+    <section class="cahier" aria-labelledby="titre-liste">
+      <h2 id="titre-liste">Élèves inscrits</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">N°</th><th scope="col">Nom</th><th scope="col">Prénom</th><th scope="col">Classe</th></tr>
+        </thead>
+        <tbody id="liste"></tbody>
+      </table>
+      <p class="vide" id="vide" hidden>Aucun élève inscrit pour l'instant. Inscrivez le premier avec le formulaire.</p>
+    </section>
+
+    <section class="fiche" aria-labelledby="titre-form">
+      <h2 id="titre-form">Inscrire un élève</h2>
+      <form id="formulaire" novalidate>
+        <label>Nom
+          <input id="nom" name="nom" autocomplete="family-name" required>
+        </label>
+        <label>Prénom
+          <input id="prenom" name="prenom" autocomplete="given-name" required>
+        </label>
+        <label>Classe
+          <input id="classe" name="classe" placeholder="CM1">
+        </label>
+        <button type="submit">Inscrire l'élève</button>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+  </main>
+
+  <footer>Projet DevOps de l'ISG Sousse, livré avec Git, Jenkins et Docker</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

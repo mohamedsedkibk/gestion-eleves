@@ -1,0 +1,239 @@
+/* Palette : tableau noir, craie, papier de cahier, lignes bleues, marge rouge */
+:root {
+  --ardoise: #23443a;
+  --ardoise-fonce: #1a332c;
+  --craie: #f2f1ea;
+  --papier: #ffffff;
+  --ligne: #c9d6f0;
+  --marge: #d9534f;
+  --encre: #1f2a44;
+  --gris: #5b6478;
+  --surligneur: #fff1a8;
+  --interligne: 2.5rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--encre);
+  background: #e9ecf3;
+}
+
+/* ---------- Le tableau noir (l'element fort de la page) ---------- */
+.tableau {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 2.5rem clamp(1.25rem, 5vw, 4rem) 2rem;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.07), transparent 60%),
+    var(--ardoise);
+  border-bottom: 12px solid #8a5a35; /* le rebord en bois */
+  color: var(--craie);
+}
+
+.tableau h1 {
+  margin: 0;
+  font-family: "Caveat", "Comic Sans MS", cursive;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0 1px rgba(242, 241, 234, 0.6);
+}
+
+.effectif {
+  margin: 0.6rem 0 0;
+  font-size: 1.05rem;
+  color: rgba(242, 241, 234, 0.82);
+}
+
+.version {
+  margin: 0;
+  font-family: "Caveat", cursive;
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1;
+  padding: 0.2rem 0.9rem 0.35rem;
+  border: 2px dashed rgba(242, 241, 234, 0.55);
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* ---------- Mise en page ---------- */
+main {
+  max-width: 980px;
+  margin: 2.5rem auto;
+  padding: 0 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+}
+
+/* ---------- La page de cahier (la liste) ---------- */
+.cahier {
+  position: relative;
+  padding: 0 1.5rem var(--interligne) 4.25rem;
+  background:
+    linear-gradient(90deg, transparent 3.1rem, var(--marge) 3.1rem, var(--marge) 3.25rem, transparent 3.25rem),
+    repeating-linear-gradient(to bottom, var(--papier) 0, var(--papier) calc(var(--interligne) - 1px), var(--ligne) calc(var(--interligne) - 1px), var(--ligne) var(--interligne));
+  background-color: var(--papier);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 #d4d9e6, 0 12px 28px -18px rgba(31, 42, 68, 0.45);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  height: var(--interligne);
+  padding: 0 0.5rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  font-size: 0.9rem;
+  color: var(--gris);
+  font-weight: 700;
+}
+
+td:first-child { color: var(--gris); width: 3rem; }
+
+.cahier h2 {
+  margin: 0;
+  height: calc(var(--interligne) * 2);
+  line-height: calc(var(--interligne) * 2);
+  padding-left: 0.5rem;
+}
+td:nth-child(2) { font-weight: 700; }
+
+.classe {
+  display: inline-block;
+  padding: 0.05rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--encre);
+}
+
+/* Reponse a l'action : la nouvelle ligne est surlignee puis s'estompe */
+tr.nouveau td {
+  background: var(--surligneur);
+  animation: surligne 2.4s ease-out forwards;
+}
+
+@keyframes surligne {
+  0%, 40% { background: var(--surligneur); }
+  100% { background: transparent; }
+}
+
+.vide {
+  margin: 0;
+  line-height: var(--interligne);
+  color: var(--gris);
+}
+
+/* ---------- La fiche d'inscription (le formulaire) ---------- */
+.fiche {
+  padding: 1.5rem;
+  background: var(--papier);
+  border-top: 6px solid var(--ardoise);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 #d4d9e6;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gris);
+}
+
+input {
+  font: inherit;
+  font-weight: 400;
+  color: var(--encre);
+  padding: 0.6rem 0.75rem;
+  border: 2px solid #d6dbe7;
+  border-radius: 6px;
+  background: #fbfcfe;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--ardoise);
+  box-shadow: 0 0 0 3px rgba(35, 68, 58, 0.2);
+}
+
+input[aria-invalid="true"] { border-color: var(--marge); }
+
+button {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--ardoise);
+  color: var(--craie);
+  cursor: pointer;
+}
+
+button:hover { background: var(--ardoise-fonce); }
+
+button:focus-visible {
+  outline: 3px solid var(--marge);
+  outline-offset: 2px;
+}
+
+#message {
+  min-height: 1.5em;
+  margin: 1rem 0 0;
+  font-weight: 700;
+}
+
+#message.ok { color: #1d7a4a; }
+#message.erreur { color: #b3302c; }
+
+footer {
+  padding: 1rem 1.25rem 2.5rem;
+  text-align: center;
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  main { grid-template-columns: 1fr; }
+  .tableau { flex-direction: column; align-items: flex-start; }
+  .cahier { padding-left: 3.5rem; }
+  .cahier {
+    background:
+      linear-gradient(90deg, transparent 2.4rem, var(--marge) 2.4rem, var(--marge) 2.55rem, transparent 2.55rem),
+      repeating-linear-gradient(to bottom, var(--papier) 0, var(--papier) calc(var(--interligne) - 1px), var(--ligne) calc(var(--interligne) - 1px), var(--ligne) var(--interligne));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  tr.nouveau td { animation: none; background: transparent; }
+}

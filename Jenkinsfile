@@ -20,10 +20,19 @@ pipeline {
             }
         }
        stage('Build') {
-            steps {
-                bat 'docker build -t %IMAGE% .'
+            parallel {
+                stage('Node 22') {
+                    steps {
+                        bat 'docker build --build-arg NODE_VERSION=22 -t %IMAGE%:node22 .'
+                    }
+                }
+                stage('Node 24') {
+                    steps {
+                        bat 'docker build --build-arg NODE_VERSION=24 -t %IMAGE%:node24 .'
+                    }
+                }
             }
-        } 
+        }
         stage('Run') {
             steps {
                 bat 'docker run -d --name %CONTAINER% -p %PORT%:3000 %IMAGE%'

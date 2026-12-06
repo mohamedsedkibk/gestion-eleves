@@ -35,8 +35,9 @@ pipeline {
         }
         stage('Run') {
             steps {
-                bat 'docker run -d --name %CONTAINER% -p %PORT%:3000 %IMAGE%'
+                bat 'docker run -d --name %CONTAINER% -p %PORT%:3000 %IMAGE%:node24'
                 sleep 5
+                  
             }
         }
         stage('Smoke Test') {

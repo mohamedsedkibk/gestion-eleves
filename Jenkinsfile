@@ -5,6 +5,7 @@ pipeline {
       IMAGE= 'gestion-eleves'
       CONTAINER = 'gestion-eleves-test'
         PORT = '8090'
+        VERSION= "${env.TAG_NAME ? env.TAG_NAME.substring(1) : 'dev'}"
     } 
     stages{
          stage('Checkout') {
@@ -23,12 +24,12 @@ pipeline {
             parallel {
                 stage('Node 22') {
                     steps {
-                        bat 'docker build --build-arg NODE_VERSION=22 -t %IMAGE%:node22 .'
+                        bat 'docker build --build-arg NODE_VERSION=22 --build-arg APP_VERSION=%VERSION% -t %IMAGE%:node22 .'
                     }
                 }
                 stage('Node 24') {
                     steps {
-                        bat 'docker build --build-arg NODE_VERSION=24 -t %IMAGE%:node24 .'
+                        bat 'docker build --build-arg NODE_VERSION=24 --build-arg APP_VERSION=%VERSION% -t %IMAGE%:node24 .'
                     }
                 }
             }
@@ -45,10 +46,16 @@ pipeline {
                 bat 'node scripts/smoke.js http://localhost:%PORT%'
             }
         }
+        stage('Image versionnee') {
+            when { buildingTag() }
+            steps {
+                bat 'docker tag %IMAGE%:node24 %IMAGE%:%VERSION%'
+            }
+        }
          stage('Archive Artifacts') {
             steps {
                 bat 'docker logs %CONTAINER% > artifacts\\app-logs.txt 2>&1'
-                bat 'echo Job %JOB_NAME% - Build %BUILD_NUMBER% - Image %IMAGE% > artifacts\\rapport.txt'
+                bat 'echo Job %JOB_NAME% - Build %BUILD_NUMBER% - Image %IMAGE% - Version %VERSION% > artifacts\\rapport.txt'
                 archiveArtifacts artifacts: 'artifacts/**'
             }
         }

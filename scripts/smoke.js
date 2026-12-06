@@ -19,6 +19,6 @@ async function main(){
     console.log(texte);
     fs.mkdirSync("artifacts", { recursive: true });
     fs.writeFileSync("artifacts/smoke-result.txt",texte);
-    process.exit(resultat ==="PASSED"? 0 : 1);
+    process.exitCode = resultat === "PASSED" ? 0 : 1;
 }
 main()

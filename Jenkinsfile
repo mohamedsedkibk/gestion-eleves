@@ -4,9 +4,9 @@ pipeline {
     environment {
       IMAGE= 'gestion-eleves'
       CONTAINER = 'gestion-eleves-test'
-        PORT = '8090'
+      PORT = '8090'
         VERSION= "${env.TAG_NAME ? env.TAG_NAME.substring(1) : 'dev'}"
-    } 
+    }
     stages{
          stage('Checkout') {
             steps {
@@ -36,7 +36,7 @@ pipeline {
         }
         stage('Run') {
             steps {
-                bat 'docker run -d --name %CONTAINER% -p %PORT%:3000 %IMAGE%:node24'
+                bat 'docker run -d --name %CONTAINER% -p %PORT%:4000 %IMAGE%:node24'
                 sleep 5
                   
             }
@@ -55,7 +55,7 @@ pipeline {
          stage('Archive Artifacts') {
             steps {
                 bat 'docker logs %CONTAINER% > artifacts\\app-logs.txt 2>&1'
-                bat 'echo Job %JOB_NAME% - Build %BUILD_NUMBER% - Image %IMAGE% - Version %VERSION% > artifacts\\rapport.txt'
+             bat 'echo Job %JOB_NAME% - Build %BUILD_NUMBER% - Image %IMAGE% - Version %VERSION% > artifacts\\rapport.txt'
                 archiveArtifacts artifacts: 'artifacts/**'
             }
         }

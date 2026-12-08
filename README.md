@@ -22,4 +22,4 @@ Puis ouvrir http://localhost:3000 (page web) ou http://localhost:3000/health
 | GET     | /api/eleves        | liste des eleves           |
 | GET     | /api/eleves/:id    | un eleve                   |
 | POST    | /api/eleves        | ajouter un eleve           |
- test app
+tester une app
